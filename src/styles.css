@@ -52,50 +52,50 @@
   --color-chart-5: var(--chart-5);
 }
 
-/* Dark-by-default premium palette (Linear / Vercel / Raycast inspired) */
+/* Bright / Light mode premium palette (Retell Dashboard inspired) */
 :root {
   --radius: 0.75rem;
 
-  --background: oklch(0.14 0.015 265);      /* #0A0A0F-ish */
-  --foreground: oklch(0.98 0.005 250);
-  --card: oklch(0.18 0.018 265);
-  --card-foreground: oklch(0.98 0.005 250);
-  --popover: oklch(0.18 0.018 265);
-  --popover-foreground: oklch(0.98 0.005 250);
+  --background: oklch(0.98 0.005 250);      /* Very light gray/white */
+  --foreground: oklch(0.14 0.015 265);      /* Dark text */
+  --card: oklch(1 0 0);                     /* White cards */
+  --card-foreground: oklch(0.14 0.015 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.14 0.015 265);
 
-  --primary: oklch(0.62 0.21 275);          /* electric indigo #6366F1 */
+  --primary: oklch(0.45 0.18 275);          /* Retell-like Indigo/Purple */
   --primary-foreground: oklch(0.98 0.005 250);
-  --primary-glow: oklch(0.72 0.22 275);
+  --primary-glow: oklch(0.55 0.20 275);
 
-  --secondary: oklch(0.24 0.02 265);
-  --secondary-foreground: oklch(0.98 0.005 250);
-  --muted: oklch(0.22 0.02 265);
-  --muted-foreground: oklch(0.65 0.02 260);
-  --accent: oklch(0.28 0.03 275);
-  --accent-foreground: oklch(0.98 0.005 250);
+  --secondary: oklch(0.96 0.01 250);        /* Light gray for secondary buttons */
+  --secondary-foreground: oklch(0.24 0.02 265);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.45 0.02 260);
+  --accent: oklch(0.96 0.01 250);
+  --accent-foreground: oklch(0.14 0.015 265);
 
   --destructive: oklch(0.62 0.24 25);
   --destructive-foreground: oklch(0.98 0.005 250);
-  --success: oklch(0.72 0.17 160);          /* emerald */
-  --success-foreground: oklch(0.14 0.015 265);
-  --warning: oklch(0.78 0.16 75);           /* amber */
+  --success: oklch(0.65 0.17 160);
+  --success-foreground: oklch(0.98 0.005 250);
+  --warning: oklch(0.78 0.16 75);
   --warning-foreground: oklch(0.14 0.015 265);
 
-  --border: oklch(1 0 0 / 6%);
-  --input: oklch(1 0 0 / 8%);
-  --ring: oklch(0.62 0.21 275);
+  --border: oklch(0 0 0 / 10%);             /* Light borders */
+  --input: oklch(0 0 0 / 10%);
+  --ring: oklch(0.45 0.18 275);
 
-  --sidebar: oklch(0.12 0.015 265);
-  --sidebar-foreground: oklch(0.85 0.01 260);
-  --sidebar-primary: oklch(0.62 0.21 275);
+  --sidebar: oklch(0.98 0.005 250);
+  --sidebar-foreground: oklch(0.14 0.015 265);
+  --sidebar-primary: oklch(0.45 0.18 275);
   --sidebar-primary-foreground: oklch(0.98 0.005 250);
-  --sidebar-accent: oklch(0.22 0.02 265);
-  --sidebar-accent-foreground: oklch(0.98 0.005 250);
-  --sidebar-border: oklch(1 0 0 / 6%);
-  --sidebar-ring: oklch(0.62 0.21 275);
+  --sidebar-accent: oklch(0.96 0.01 250);
+  --sidebar-accent-foreground: oklch(0.14 0.015 265);
+  --sidebar-border: oklch(0 0 0 / 10%);
+  --sidebar-ring: oklch(0.45 0.18 275);
 
-  --chart-1: oklch(0.62 0.21 275);
-  --chart-2: oklch(0.72 0.17 160);
+  --chart-1: oklch(0.45 0.18 275);
+  --chart-2: oklch(0.65 0.17 160);
   --chart-3: oklch(0.78 0.16 75);
   --chart-4: oklch(0.68 0.2 340);
   --chart-5: oklch(0.7 0.18 210);
@@ -107,31 +107,25 @@
 }
 
 @layer base {
-  html {
-    color-scheme: dark;
-  }
   * {
-    border-color: var(--color-border);
+    @apply border-border outline-ring/50;
   }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(1200px 600px at 10% -10%, oklch(0.62 0.21 275 / 0.08), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, oklch(0.72 0.17 160 / 0.05), transparent 60%);
-    background-attachment: fixed;
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    /* Use a very subtle light grid for a premium feel */
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -12px -12px;
   }
 }
 
-@utility glass {
-  background: color-mix(in oklab, var(--card) 70%, transparent);
-  backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid oklch(1 0 0 / 6%);
-  box-shadow: var(--shadow-card);
+@layer utilities {
+  .glass {
+    @apply bg-white border border-border shadow-sm;
+  }
 }
+
+
 
 @utility glow-primary {
   box-shadow: var(--shadow-glow);

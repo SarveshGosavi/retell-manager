@@ -59,10 +59,10 @@ function AgentsPage() {
                   </div>
 
                   <dl className="mt-4 space-y-2 text-sm">
-                    <Row label="Voice" value={voice ? `${voice.voice_name}` : a.voice_id} extra={voice?.provider} />
-                    <Row label="LLM" value={a.llm_model} mono />
+                    <Row label="Voice" value={voice ? `${voice.voice_name}` : (a.voice_id ?? "—")} extra={voice?.provider} />
+                    <Row label="LLM" value={a.llm_model ?? "—"} mono />
                     <Row label="Knowledge Base" value={a.knowledge_base_id ?? "None"} />
-                    <Row label="Modified" value={new Date(a.last_modification_timestamp).toLocaleDateString()} />
+                    <Row label="Modified" value={a.last_modification_timestamp ? new Date(a.last_modification_timestamp).toLocaleDateString() : "—"} />
                   </dl>
 
                   <div className="mt-5 flex flex-wrap gap-2">

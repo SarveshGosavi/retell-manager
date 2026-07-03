@@ -28,10 +28,10 @@ function CallHistoryPage() {
   const filtered = useMemo(() => {
     return (calls ?? []).filter((c) =>
       q === "" ||
-      c.call_id.includes(q) ||
-      c.agent_name.toLowerCase().includes(q.toLowerCase()) ||
-      c.from_number.includes(q) ||
-      c.to_number.includes(q),
+      (c.call_id ?? "").includes(q) ||
+      (c.agent_name ?? "").toLowerCase().includes(q.toLowerCase()) ||
+      (c.from_number ?? "").includes(q) ||
+      (c.to_number ?? "").includes(q),
     );
   }, [calls, q]);
 
@@ -90,15 +90,15 @@ function CallHistoryPage() {
                         className={cn("cursor-pointer border-b border-white/5 transition-colors hover:bg-white/[0.02]", isOpen && "bg-white/[0.03]")}
                       >
                         <td className="px-2 py-3 text-muted-foreground">{isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{c.call_id.slice(0, 14)}…</td>
-                        <td className="px-4 py-3 font-medium">{c.agent_name}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{(c.call_id ?? "").slice(0, 14)}…</td>
+                        <td className="px-4 py-3 font-medium">{c.agent_name ?? "—"}</td>
                         <td className="px-4 py-3"><StatusBadge status={c.direction} /></td>
-                        <td className="px-4 py-3 font-mono text-xs">{c.from_number}</td>
-                        <td className="px-4 py-3 font-mono text-xs">{c.to_number}</td>
-                        <td className="px-4 py-3 tabular-nums">{fmtDuration(c.duration_ms)}</td>
+                        <td className="px-4 py-3 font-mono text-xs">{c.from_number ?? "—"}</td>
+                        <td className="px-4 py-3 font-mono text-xs">{c.to_number ?? "—"}</td>
+                        <td className="px-4 py-3 tabular-nums">{fmtDuration(c.duration_ms ?? 0)}</td>
                         <td className="px-4 py-3"><StatusBadge status={c.status} /></td>
-                        <td className="px-4 py-3 tabular-nums">${(c.cost_cents / 100).toFixed(2)}</td>
-                        <td className="px-4 py-3 text-muted-foreground">{new Date(c.start_timestamp).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td>
+                        <td className="px-4 py-3 tabular-nums">${((c.cost_cents ?? 0) / 100).toFixed(2)}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{c.start_timestamp ? new Date(c.start_timestamp).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
                       </tr>
                       {isOpen && (
                         <tr key={c.call_id + "-detail"} className="border-b border-white/5 bg-black/20">

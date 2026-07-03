@@ -20,7 +20,8 @@ const providerColors: Record<VoiceProvider, string> = {
   cartesia: "bg-primary/15 text-primary border-primary/20",
   openai: "bg-[color:var(--success)]/15 text-[color:var(--success)] border-[color:var(--success)]/20",
   minimax: "bg-[color:var(--warning)]/15 text-[color:var(--warning)] border-[color:var(--warning)]/20",
-  "fish-audio": "bg-[oklch(0.7_0.18_210)]/15 text-[oklch(0.7_0.18_210)] border-[oklch(0.7_0.18_210)]/20",
+  fish_audio: "bg-[oklch(0.7_0.18_210)]/15 text-[oklch(0.7_0.18_210)] border-[oklch(0.7_0.18_210)]/20",
+  platform: "bg-white/5 text-muted-foreground border-white/10",
 };
 
 function VoicesPage() {
@@ -58,7 +59,8 @@ function VoicesPage() {
             <SelectItem value="cartesia">Cartesia</SelectItem>
             <SelectItem value="openai">OpenAI</SelectItem>
             <SelectItem value="minimax">Minimax</SelectItem>
-            <SelectItem value="fish-audio">Fish Audio</SelectItem>
+            <SelectItem value="fish_audio">Fish Audio</SelectItem>
+            <SelectItem value="platform">Platform</SelectItem>
           </SelectContent>
         </Select>
         <Select value={gender} onValueChange={setGender}>
@@ -97,7 +99,7 @@ function VoicesPage() {
                     </div>
                   </div>
                   <span className={cn("rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider", providerColors[v.provider] ?? "border-white/10 bg-white/5 text-muted-foreground")}>
-                    {v.provider}
+                    {v.provider.replace(/_/g, " ")}
                   </span>
                 </div>
 

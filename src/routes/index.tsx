@@ -84,12 +84,12 @@ function Dashboard() {
                     ))
                   : recentCalls.map((c) => (
                       <tr key={c.call_id} className="border-b border-white/5 transition-colors last:border-0 hover:bg-white/[0.02]">
-                        <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{c.call_id.slice(0, 14)}…</td>
-                        <td className="px-4 py-3 font-medium">{c.agent_name}</td>
-                        <td className="px-4 py-3 font-mono text-xs">{c.direction === "inbound" ? c.from_number : c.to_number}</td>
-                        <td className="px-4 py-3 tabular-nums">{formatDuration(c.duration_ms)}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{(c.call_id ?? "").slice(0, 14)}…</td>
+                        <td className="px-4 py-3 font-medium">{c.agent_name ?? "—"}</td>
+                        <td className="px-4 py-3 font-mono text-xs">{c.direction === "inbound" ? (c.from_number ?? "—") : (c.to_number ?? "—")}</td>
+                        <td className="px-4 py-3 tabular-nums">{formatDuration(c.duration_ms ?? 0)}</td>
                         <td className="px-4 py-3"><StatusBadge status={c.status} /></td>
-                        <td className="px-4 py-3 text-muted-foreground">{formatTime(c.start_timestamp)}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{c.start_timestamp ? formatTime(c.start_timestamp) : "—"}</td>
                       </tr>
                     ))}
               </tbody>

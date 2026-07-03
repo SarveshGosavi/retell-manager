@@ -7,7 +7,7 @@ export const mockVoices: Voice[] = [
   { voice_id: "openai-nova", voice_name: "Nova", provider: "openai", gender: "female", accent: "American", age: "young", preview_audio_url: "" },
   { voice_id: "openai-onyx", voice_name: "Onyx", provider: "openai", gender: "male", accent: "American", age: "middle-aged", preview_audio_url: "" },
   { voice_id: "minimax-luna", voice_name: "Luna", provider: "minimax", gender: "female", accent: "Neutral", age: "young", preview_audio_url: "" },
-  { voice_id: "fish-koga", voice_name: "Koga", provider: "fish-audio", gender: "male", accent: "Japanese", age: "middle-aged", preview_audio_url: "" },
+  { voice_id: "fish-koga", voice_name: "Koga", provider: "fish_audio", gender: "male", accent: "Japanese", age: "middle-aged", preview_audio_url: "" },
   { voice_id: "11labs-marcus", voice_name: "Marcus", provider: "elevenlabs", gender: "male", accent: "Australian", age: "middle-aged", preview_audio_url: "" },
 ];
 

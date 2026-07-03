@@ -14,8 +14,9 @@ const styles: Record<string, string> = {
   outbound: "bg-white/5 text-muted-foreground border-white/10",
 };
 
-export function StatusBadge({ status }: { status: string }) {
-  const cls = styles[status] ?? "bg-white/5 text-muted-foreground border-white/10";
+export function StatusBadge({ status }: { status: string | undefined | null }) {
+  const safeStatus = status ?? "unknown";
+  const cls = styles[safeStatus] ?? "bg-white/5 text-muted-foreground border-white/10";
   return (
     <span
       className={cn(
@@ -24,7 +25,7 @@ export function StatusBadge({ status }: { status: string }) {
       )}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {status.replace(/-/g, " ")}
+      {safeStatus.replace(/-/g, " ")}
     </span>
   );
 }

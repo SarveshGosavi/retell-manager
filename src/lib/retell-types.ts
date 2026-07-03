@@ -1,6 +1,6 @@
 export type CallStatus = "completed" | "failed" | "in-progress" | "registered";
 export type AgentStatus = "active" | "inactive";
-export type VoiceProvider = "elevenlabs" | "cartesia" | "openai" | "minimax" | "fish-audio";
+export type VoiceProvider = "elevenlabs" | "cartesia" | "openai" | "minimax" | "fish_audio" | "platform";
 export type Gender = "male" | "female";
 export type AmbientSound =
   | "none"
@@ -46,6 +46,11 @@ export interface Agent {
   begin_message: string;
   webhook_url?: string;
   knowledge_base_id?: string | null;
+  response_engine?: {
+    type: string;
+    llm_id: string;
+    version?: number;
+  };
   status: AgentStatus;
   responsiveness: number;
   interruption_sensitivity: number;
