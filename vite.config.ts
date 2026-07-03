@@ -12,4 +12,11 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Hard-pin the deploy target to Netlify. Without this, nitro defaults to
+  // the cloudflare-module preset (see the comment above) which outputs
+  // .output/public + .output/server + wrangler.json — not what Netlify's
+  // build expects, regardless of publish directory.
+  nitro: {
+    preset: "netlify",
+  },
 });
